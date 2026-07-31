@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#ffffff">
+  <title>Attendance NICO</title>
+  <link rel="icon" href="https://nitte.edu.in/img/icon.ico" type="image/x-icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+    }
+    
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    
+    @supports (padding: max(0px)) {
+      body {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+        padding-top: max(0px, env(safe-area-inset-top));
+        padding-bottom: max(0px, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbyf6YxbACaCyKlGtgOC92MtNX7bS5Iw0wk9p0jYY5xAeEYWtUWrB2p5cty6DwyeIeY/exec"
+    allow="geolocation; microphone; camera"
+    allowfullscreen="true">
+  </iframe>
+
+  <script>
+    (function() {
+      // Prevent zoom on double tap
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function(event) {
+        let now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          event.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, false);
+
+      // Handle fullscreen on supported devices
+      window.addEventListener('load', function() {
+        const iframeElement = document.querySelector('iframe');
+        
+        // Only attempt fullscreen on non-mobile or user gesture
+        if (document.documentElement.requestFullscreen && 
+            !(/Android|iPhone|iPad|iPod|Opera Mini/i.test(navigator.userAgent))) {
+          iframeElement.requestFullscreen()
+            .catch((err) => {
+              console.log('Fullscreen not available:', err.message);
+            });
+        }
+      });
+
+      // Lock orientation on mobile if supported
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('portrait').catch((err) => {
+          console.log('Orientation lock not supported:', err.message);
+        });
+      }
+
+      // Prevent pull-to-refresh on mobile
+      document.body.addEventListener('touchmove', function(e) {
+        if (e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+    })();
+  </script>
+</body>
+</html>
+        
